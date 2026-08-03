@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anu Priti — Numerology &amp; Astrology Consultation</title>
+<meta name="description" content="Personal and business numerology, name correction, and astrology consultations with Anu Priti. Book a reading, try the free calculator, or get in touch.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* =====================================================
+   ANU PRITI — single-page build
+   Design concept: "The Ledger & The Grid"
+   Ink-navy + brass-gold + oxblood on warm paper. The 3x3
+   number grid (Lo Shu square) recurs as the signature device.
+   ===================================================== */
+:root{
+  --paper:#F6F1E4; --paper-dim:#EDE5D2; --ink:#211C16; --ink-soft:#4A4238;
+  --navy:#1B2340; --navy-deep:#12172C; --gold:#C9A227; --gold-soft:#E4C86B; --oxblood:#7A2E2E;
+  --line:rgba(33,28,22,0.14); --line-on-navy:rgba(228,200,107,0.25);
+  --font-display:"Fraunces","Cormorant Garamond",Georgia,serif;
+  --font-body:"Work Sans","Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono","Courier New",monospace;
+  --radius:2px; --container:1180px;
+}
+@media (prefers-reduced-motion: reduce){ *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; } }
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--font-body); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+img{ max-width:100%; display:block; } a{ color:inherit; text-decoration:none; } ul{ margin:0; padding:0; list-style:none; }
+.container{ max-width:var(--container); margin:0 auto; padding:0 24px; }
+h1,h2,h3,h4{ font-family:var(--font-display); font-weight:600; line-height:1.15; margin:0 0 16px; color:var(--ink); }
+h1{ font-size:clamp(2.4rem,5vw,4.2rem); font-weight:500; }
+h2{ font-size:clamp(1.8rem,3.2vw,2.6rem); }
+h3{ font-size:1.3rem; }
+p{ margin:0 0 16px; color:var(--ink-soft); }
+.eyebrow{ display:inline-flex; align-items:center; gap:10px; font-family:var(--font-mono); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--oxblood); margin-bottom:14px; }
+.eyebrow::before{ content:""; width:22px; height:1px; background:var(--oxblood); display:inline-block; }
+section{ padding:88px 0; border-top:1px solid var(--line); scroll-margin-top:76px; }
+.section-head{ max-width:640px; margin-bottom:48px; }
+.section-head.center{ margin-left:auto; margin-right:auto; text-align:center; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{ outline:2px solid var(--oxblood); outline-offset:3px; }
+.btn{ display:inline-flex; align-items:center; gap:10px; padding:14px 28px; font-family:var(--font-body); font-weight:600; font-size:.95rem; border-radius:var(--radius); border:1px solid transparent; cursor:pointer; transition:transform .18s ease,background .18s ease,border-color .18s ease,color .18s ease; }
+.btn-gold{ background:var(--gold); color:var(--navy-deep); }
+.btn-gold:hover{ background:var(--gold-soft); transform:translateY(-1px); }
+.btn-outline{ background:transparent; border-color:currentColor; color:var(--ink); }
+.btn-outline:hover{ background:var(--ink); color:var(--paper); }
+.btn-outline-light{ background:transparent; border-color:var(--line-on-navy); color:var(--paper); }
+.btn-outline-light:hover{ background:var(--paper); color:var(--navy-deep); }
+.btn-block{ width:100%; justify-content:center; }
+.topbar{ background:var(--navy-deep); color:var(--gold-soft); font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em; }
+.topbar .container{ display:flex; justify-content:space-between; align-items:center; padding-top:8px; padding-bottom:8px; flex-wrap:wrap; gap:8px; }
+.topbar a{ color:var(--gold-soft); } .topbar a:hover{ color:#fff; }
+.topbar-links{ display:flex; gap:18px; }
+header.site-header{ position:sticky; top:0; z-index:50; background:var(--paper); border-bottom:1px solid var(--line); }
+.nav-row{ display:flex; align-items:center; justify-content:space-between; padding:16px 0; }
+.logo{ font-family:var(--font-display); font-size:1.5rem; font-weight:600; display:flex; align-items:baseline; gap:8px; }
+.logo span{ font-family:var(--font-mono); font-size:.7rem; color:var(--oxblood); letter-spacing:.12em; }
+.nav-links{ display:flex; align-items:center; gap:30px; }
+.nav-links a{ font-size:.92rem; font-weight:500; position:relative; padding:4px 0; }
+.nav-links a::after{ content:""; position:absolute; left:0; right:0; bottom:-2px; height:1px; background:var(--oxblood); transform:scaleX(0); transform-origin:left; transition:transform .2s ease; }
+.nav-links a:hover::after, .nav-links a.active::after{ transform:scaleX(1); }
+.nav-cta{ display:flex; align-items:center; gap:16px; }
+.nav-toggle{ display:none; background:none; border:none; cursor:pointer; font-family:var(--font-mono); font-size:.85rem; color:var(--ink); }
+@media (max-width:900px){
+  .nav-links{ position:absolute; top:100%; left:0; right:0; background:var(--paper); border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; padding:20px 24px 28px; gap:18px; display:none; }
+  .nav-links.open{ display:flex; }
+  .nav-toggle{ display:inline-block; }
+  .nav-cta .btn span.long{ display:none; }
+}
+.hero{ background:var(--navy); color:var(--paper); position:relative; overflow:hidden; padding:96px 0 90px; border-top:none; }
+.hero .container{ display:grid; grid-template-columns:1.1fr .9fr; gap:60px; align-items:center; }
+.hero .eyebrow{ color:var(--gold-soft); } .hero .eyebrow::before{ background:var(--gold-soft); }
+.hero h1{ color:#fff; } .hero h1 em{ font-style:italic; color:var(--gold-soft); }
+.hero p.lede{ color:rgba(246,241,228,.78); font-size:1.08rem; max-width:520px; }
+.hero-ctas{ display:flex; gap:16px; margin-top:32px; flex-wrap:wrap; }
+.hero-stats{ display:flex; gap:36px; margin-top:56px; flex-wrap:wrap; }
+.hero-stats div strong{ display:block; font-family:var(--font-mono); font-size:1.6rem; color:var(--gold-soft); }
+.hero-stats div span{ font-size:.8rem; color:rgba(246,241,228,.6); }
+.grid9{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; width:100%; max-width:380px; margin-left:auto; }
+.grid9 .cell{ aspect-ratio:1; border:1px solid var(--line-on-navy); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:1.6rem; color:var(--gold-soft); background:rgba(228,200,107,.04); border-radius:var(--radius); transition:background .3s ease,transform .3s ease; }
+.grid9 .cell.lit{ background:rgba(228,200,107,.14); border-color:var(--gold); transform:translateY(-3px); }
+.grid9 .cell small{ font-size:.55rem; display:block; color:rgba(246,241,228,.5); margin-top:2px; }
+.grid9.on-paper .cell{ border-color:var(--line); color:var(--oxblood); background:rgba(122,46,46,.03); }
+.grid9.on-paper .cell.lit{ background:rgba(201,162,39,.12); border-color:var(--gold); }
+.strip{ background:var(--gold); color:var(--navy-deep); font-family:var(--font-mono); font-size:.78rem; letter-spacing:.06em; padding:10px 0; overflow:hidden; white-space:nowrap; border-top:none; }
+.strip .track{ display:inline-block; padding-left:100%; animation:marquee 28s linear infinite; }
+.strip .track span{ margin:0 28px; }
+@keyframes marquee{ from{ transform:translateX(0);} to{ transform:translateX(-100%);} }
+.card-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; }
+.service-card{ border:1px solid var(--line); background:#fff; padding:30px 26px; border-radius:var(--radius); transition:border-color .2s ease,transform .2s ease; }
+.service-card:hover{ border-color:var(--gold); transform:translateY(-4px); }
+.service-card .num{ font-family:var(--font-mono); color:var(--gold); font-size:.8rem; letter-spacing:.08em; }
+.service-card h3{ margin:10px 0 8px; font-size:1.15rem; }
+.process-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.process-step .idx{ font-family:var(--font-mono); font-size:.75rem; color:var(--gold); border:1px solid var(--line); width:34px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:50%; margin-bottom:16px; }
+.about-grid{ display:grid; grid-template-columns:.85fr 1.15fr; gap:56px; align-items:center; }
+.about-photo{ aspect-ratio:4/5; background:var(--paper-dim); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:.8rem; color:var(--ink-soft); text-align:center; padding:20px; }
+.testi-card{ border:1px solid var(--line); padding:26px; background:var(--paper-dim); border-radius:var(--radius); }
+.testi-card .stars{ color:var(--gold); font-family:var(--font-mono); margin-bottom:10px; }
+.testi-card footer{ margin-top:16px; font-family:var(--font-mono); font-size:.78rem; color:var(--ink-soft); }
+.faq-item{ border-bottom:1px solid var(--line); }
+.faq-q{ width:100%; text-align:left; background:none; border:none; cursor:pointer; padding:20px 0; display:flex; justify-content:space-between; align-items:center; font-family:var(--font-display); font-size:1.1rem; color:var(--ink); }
+.faq-q .plus{ font-family:var(--font-mono); color:var(--gold); transition:transform .2s ease; }
+.faq-item.open .faq-q .plus{ transform:rotate(45deg); }
+.faq-a{ max-height:0; overflow:hidden; transition:max-height .25s ease; }
+.faq-item.open .faq-a{ max-height:300px; }
+.faq-a p{ padding-bottom:20px; }
+.cta-band{ background:var(--navy); color:var(--paper); text-align:center; padding:80px 0; }
+.cta-band h2{ color:#fff; }
+.cta-band p{ color:rgba(246,241,228,.7); max-width:520px; margin-left:auto; margin-right:auto; }
+footer.site-footer{ background:var(--navy-deep); color:rgba(246,241,228,.7); padding:64px 0 28px; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:40px; }
+.footer-grid h4{ color:var(--gold-soft); font-family:var(--font-mono); font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; margin-bottom:18px; }
+.footer-grid a{ display:block; padding:5px 0; font-size:.9rem; color:rgba(246,241,228,.7); }
+.footer-grid a:hover{ color:var(--gold-soft); }
+.footer-bottom{ border-top:1px solid rgba(246,241,228,.12); margin-top:48px; padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-family:var(--font-mono); font-size:.75rem; color:rgba(246,241,228,.45); }
+.whatsapp-float{ position:fixed; right:22px; bottom:22px; z-index:60; width:56px; height:56px; border-radius:50%; background:#25D366; color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.5rem; box-shadow:0 8px 24px rgba(0,0,0,.25); transition:transform .2s ease; }
+.whatsapp-float:hover{ transform:scale(1.06); }
+.form-field{ margin-bottom:18px; }
+.form-field label{ display:block; font-family:var(--font-mono); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px; }
+.form-field input, .form-field select, .form-field textarea{ width:100%; padding:13px 14px; border:1px solid var(--line); background:#fff; font-family:var(--font-body); font-size:.95rem; color:var(--ink); border-radius:var(--radius); }
+.form-field textarea{ min-height:120px; resize:vertical; }
+.form-row{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.two-col{ display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+.calc-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start; }
+.calc-card{ border:1px solid var(--line); background:#fff; padding:34px; border-radius:var(--radius); }
+.result-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:24px; }
+.result-cell{ border:1px solid var(--line); border-radius:var(--radius); padding:20px 12px; text-align:center; background:var(--paper-dim); }
+.result-cell strong{ display:block; font-family:var(--font-mono); font-size:2rem; color:var(--oxblood); }
+.result-cell span{ font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); }
+.service-pick{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:40px; }
+.service-pick label{ border:1px solid var(--line); background:#fff; padding:16px 18px; border-radius:var(--radius); display:flex; align-items:center; gap:10px; cursor:pointer; font-size:.92rem; }
+.service-pick input{ accent-color:var(--oxblood); }
+.service-pick label:has(input:checked){ border-color:var(--gold); background:rgba(201,162,39,.06); }
+.calendly-wrap{ border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:#fff; }
+.steps-note{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:36px; }
+.steps-note span{ font-family:var(--font-mono); font-size:.72rem; letter-spacing:.05em; border:1px solid var(--line); padding:6px 12px; border-radius:999px; color:var(--ink-soft); }
+.contact-detail{ display:flex; gap:14px; align-items:flex-start; margin-bottom:22px; }
+.contact-detail i{ color:var(--gold); width:20px; margin-top:4px; }
+.map-embed{ border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-top:24px; height:260px; }
+.map-embed iframe{ width:100%; height:100%; border:0; display:block; }
+@media (max-width:860px){
+  .two-col, .about-grid, .hero .container, .calc-wrap, .contact-grid, .form-row{ grid-template-columns:1fr !important; }
+  .process-row{ grid-template-columns:repeat(2,1fr); }
+  .footer-grid{ grid-template-columns:repeat(2,1fr); }
+  .hero-stats{ gap:24px; }
+  .grid9{ margin:0 auto; max-width:300px; }
+}
+@media (max-width:520px){
+  section{ padding:56px 0; }
+  .process-row, .footer-grid{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Top contact bar -->
+<div class="topbar">
+  <div class="container">
+    <span>Consultations · Online &amp; In-Person · Almora &amp; Worldwide</span>
+    <div class="topbar-links">
+      <a href="tel:+919999999999"><i class="fa-solid fa-phone"></i> +91 99999 99999</a>
+      <a href="mailto:hello@anupriti.com"><i class="fa-solid fa-envelope"></i> hello@anupriti.com</a>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="container nav-row">
+    <a href="#top" class="logo">Anu Priti <span>NUMEROLOGY &amp; ASTROLOGY</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#calculator">Free Calculator</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#appointment">Book</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">[ menu ]</button>
+      <a href="#appointment" class="btn btn-gold"><span class="long">Book</span> Consultation</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div>
+      <div class="eyebrow">Numerology · Astrology · Since 2011</div>
+      <h1>Every life has a <em>number</em>.<br>Learn to read yours.</h1>
+      <p class="lede">Anu Priti reads the numbers behind your name, birth date, and business to help you make clearer decisions — in career, relationships, and everyday timing.</p>
+      <div class="hero-ctas">
+        <a href="#appointment" class="btn btn-gold">Book a Reading <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#calculator" class="btn btn-outline-light">Try the Free Calculator</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>4,200+</strong><span>Consultations given</span></div>
+        <div><strong>13</strong><span>Years in practice</span></div>
+        <div><strong>4.9 / 5</strong><span>Average client rating</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="grid9" id="heroGrid" aria-hidden="true">
+        <div class="cell">4<small>Stability</small></div>
+        <div class="cell">9<small>Completion</small></div>
+        <div class="cell">2<small>Balance</small></div>
+        <div class="cell">3<small>Expression</small></div>
+        <div class="cell">5<small>Freedom</small></div>
+        <div class="cell">7<small>Insight</small></div>
+        <div class="cell">8<small>Power</small></div>
+        <div class="cell">1<small>Leadership</small></div>
+        <div class="cell">6<small>Harmony</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="track">
+    <span>PERSONAL NUMEROLOGY</span><span>·</span><span>BUSINESS NUMEROLOGY</span><span>·</span><span>NAME CORRECTION</span><span>·</span><span>MARRIAGE COMPATIBILITY</span><span>·</span><span>CAREER GUIDANCE</span><span>·</span><span>MOBILE NUMBER ANALYSIS</span><span>·</span>
+    <span>PERSONAL NUMEROLOGY</span><span>·</span><span>BUSINESS NUMEROLOGY</span><span>·</span><span>NAME CORRECTION</span><span>·</span><span>MARRIAGE COMPATIBILITY</span><span>·</span><span>CAREER GUIDANCE</span><span>·</span><span>MOBILE NUMBER ANALYSIS</span><span>·</span>
+  </div>
+</div>
+
+<!-- About -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-photo">Portrait of<br>Anu Priti<br><span style="font-size:.7rem;">(replace with photo)</span></div>
+    <div>
+      <div class="eyebrow">About the practice</div>
+      <h2>Numbers are a language. I help you translate yours.</h2>
+      <p>Anu Priti has spent over a decade studying numerology and astrology, combining traditional Vedic principles with practical, real-world guidance. Every reading is built from your birth date and name — not generic horoscopes.</p>
+      <p>Clients come for clarity on career moves, relationship compatibility, business names, and the right timing for big decisions.</p>
+      <div class="hero-ctas" style="margin-top:0;">
+        <a href="#appointment" class="btn btn-outline">Book a Reading</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" style="background:var(--paper-dim);">
+  <div class="container">
+    <div class="section-head center">
+      <div class="eyebrow">What I offer</div>
+      <h2>Ten readings, one grid.</h2>
+      <p>Every service starts from the same 3×3 chart — the numbers just point in different directions.</p>
+    </div>
+    <div class="card-grid">
+      <div class="service-card"><div class="num">01</div><h3>Personal Numerology</h3><p>A full reading of your life path, destiny, and soul numbers.</p></div>
+      <div class="service-card"><div class="num">02</div><h3>Business Numerology</h3><p>Align your company name and launch date with favourable numbers.</p></div>
+      <div class="service-card"><div class="num">03</div><h3>Name Correction</h3><p>Rebalance your name's numeric value for smoother outcomes.</p></div>
+      <div class="service-card"><div class="num">04</div><h3>Mobile Number Analysis</h3><p>Check whether your number supports or works against you.</p></div>
+      <div class="service-card"><div class="num">05</div><h3>Marriage Compatibility</h3><p>Compare two charts for long-term compatibility insight.</p></div>
+      <div class="service-card"><div class="num">06</div><h3>Career Guidance</h3><p>Find which fields and roles align with your core numbers.</p></div>
+      <div class="service-card"><div class="num">07</div><h3>Relationship Consultation</h3><p>Understand dynamics and timing in an important relationship.</p></div>
+      <div class="service-card"><div class="num">08</div><h3>Health Guidance</h3><p>Number-based insight into wellbeing patterns and timing.</p></div>
+      <div class="service-card"><div class="num">09</div><h3>Child Name Consultation</h3><p>Choose a name that sets a favourable numeric foundation.</p></div>
+      <div class="service-card"><div class="num">10</div><h3>Lucky Number Analysis</h3><p>Find your favourable numbers for dates, floors, and choices.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section id="how-it-works">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">How it works</div>
+      <h2>From booking to guidance, in four steps.</h2>
+    </div>
+    <div class="process-row">
+      <div class="process-step"><div class="idx">1</div><h3>Book</h3><p>Choose a service and pick a slot on the calendar.</p></div>
+      <div class="process-step"><div class="idx">2</div><h3>Share Details</h3><p>Send your name, date, and place of birth.</p></div>
+      <div class="process-step"><div class="idx">3</div><h3>Consultation</h3><p>Meet online or in person for your reading.</p></div>
+      <div class="process-step"><div class="idx">4</div><h3>Guidance</h3><p>Leave with a clear, written summary of next steps.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Calculator -->
+<section id="calculator" style="background:var(--navy); color:var(--paper); border-top:1px solid var(--line-on-navy);">
+  <div class="container">
+    <div class="section-head center">
+      <div class="eyebrow" style="color:var(--gold-soft);">Free tool</div>
+      <h2 style="color:#fff;">Find your Life Path Number in 10 seconds.</h2>
+      <p style="color:rgba(246,241,228,.75);">Enter your name and date of birth to get your Life Path, Destiny, and Soul numbers instantly — free, no account needed.</p>
+    </div>
+    <div class="calc-wrap">
+      <div class="calc-card">
+        <div class="eyebrow">Your details</div>
+        <h2 style="margin-bottom:24px; font-size:1.5rem;">Calculate your numbers</h2>
+        <form id="calcForm">
+          <div class="form-field">
+            <label for="calcName">Full Name (as on birth certificate)</label>
+            <input type="text" id="calcName" required placeholder="e.g. Priya Sharma">
+          </div>
+          <div class="form-field">
+            <label for="calcDob">Date of Birth</label>
+            <input type="date" id="calcDob" required>
+          </div>
+          <button type="submit" class="btn btn-gold btn-block">Calculate My Numbers</button>
+        </form>
+      </div>
+      <div>
+        <div id="calcResult" hidden style="background:var(--paper); padding:30px; border-radius:var(--radius);">
+          <div class="eyebrow">Your reading</div>
+          <h2 style="margin-bottom:24px; font-size:1.5rem;">Here's what your numbers say</h2>
+          <div class="result-grid">
+            <div class="result-cell"><strong id="rLifePath">–</strong><span>Life Path</span></div>
+            <div class="result-cell"><strong id="rDestiny">–</strong><span>Destiny</span></div>
+            <div class="result-cell"><strong id="rSoul">–</strong><span>Soul</span></div>
+          </div>
+          <p><strong>Interpretation:</strong> <span id="rInterp"></span></p>
+          <p><strong>Lucky Color:</strong> <span id="rColor"></span> &nbsp;·&nbsp; <strong>Lucky Day:</strong> <span id="rDay"></span></p>
+          <a href="#appointment" class="btn btn-outline" style="margin-top:12px;">Book a Detailed Reading</a>
+        </div>
+        <div id="calcPlaceholder" class="grid9" aria-hidden="true">
+          <div class="cell">1</div><div class="cell">2</div><div class="cell">3</div>
+          <div class="cell">4</div><div class="cell">5</div><div class="cell">6</div>
+          <div class="cell">7</div><div class="cell">8</div><div class="cell">9</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head center">
+      <div class="eyebrow">Client stories</div>
+      <h2>What a reading actually changes.</h2>
+    </div>
+    <div class="card-grid">
+      <div class="testi-card"><div class="stars">★★★★★</div><p>"The business name correction genuinely changed how our launch felt — more clarity, less second-guessing."</p><footer>— R. Sharma, Founder</footer></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p>"My career reading pointed me toward a field I hadn't seriously considered. Six months later, I'm glad I listened."</p><footer>— P. Verma, Client</footer></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p>"Practical, specific, and not vague at all. Exactly the kind of guidance I needed before my wedding date decision."</p><footer>— S. Nair, Client</footer></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--paper-dim);">
+  <div class="container" style="max-width:760px;">
+    <div class="section-head center">
+      <div class="eyebrow">Questions</div>
+      <h2>Before you book</h2>
+    </div>
+    <div class="faq-item open">
+      <button class="faq-q">What do I need to provide for a reading? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Your full birth name, date of birth, and — for astrology — your birth time and place. That's enough for a complete numerology and astrology profile.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How long does a consultation take? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Most personal readings run 45–60 minutes. Business and compatibility readings can run up to 75 minutes.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Do you offer online consultations? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Yes — sessions run over Google Meet or Zoom, with an option for in-person visits by prior appointment.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How do I reschedule or cancel? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Every booking confirmation email includes a reschedule and cancellation link, powered by our calendar system.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Appointment / Calendly -->
+<section id="appointment">
+  <div class="container">
+    <div class="section-head center">
+      <div class="eyebrow">Book now</div>
+      <h2>Book Your Consultation</h2>
+      <p>Choose the reading you need, then pick a slot that works for you. You'll get instant confirmation by email and WhatsApp.</p>
+    </div>
+
+    <div class="steps-note" style="justify-content:center;">
+      <span>1 · CHOOSE SERVICE</span>
+      <span>2 · PICK A SLOT</span>
+      <span>3 · ENTER DETAILS</span>
+      <span>4 · PAY &amp; CONFIRM</span>
+    </div>
+
+    <form class="service-pick" id="servicePick">
+      <label><input type="radio" name="service" value="personal" checked> Personal Numerology</label>
+      <label><input type="radio" name="service" value="business"> Business Numerology</label>
+      <label><input type="radio" name="service" value="name-correction"> Name Correction</label>
+      <label><input type="radio" name="service" value="mobile"> Mobile Number Analysis</label>
+      <label><input type="radio" name="service" value="marriage"> Marriage Compatibility</label>
+      <label><input type="radio" name="service" value="career"> Career Guidance</label>
+      <label><input type="radio" name="service" value="relationship"> Relationship Consultation</label>
+      <label><input type="radio" name="service" value="health"> Health Guidance</label>
+      <label><input type="radio" name="service" value="child"> Child Name Consultation</label>
+      <label><input type="radio" name="service" value="lucky-number"> Lucky Number Analysis</label>
+    </form>
+
+    <!-- ============================================================
+         CALENDLY EMBED — replace YOUR_USERNAME with your real link,
+         e.g. https://calendly.com/anupriti/consultation
+         ============================================================ -->
+    <div class="calendly-wrap">
+      <div class="calendly-inline-widget"
+           data-url="https://calendly.com/YOUR_USERNAME/consultation"
+           style="min-width:320px; height:750px;">
+      </div>
+      <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+    </div>
+
+    <div style="text-align:center; margin-top:48px;">
+      <p style="margin-bottom:8px;">Prefer to book by chat instead?</p>
+      <a href="https://wa.me/919999999999?text=Hello%2C%20I%27d%20like%20to%20book%20a%20numerology%20consultation."
+         class="btn btn-outline" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp"></i> Message on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" style="background:var(--paper-dim);">
+  <div class="container contact-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:56px;">
+    <div>
+      <div class="eyebrow">Send a message</div>
+      <h2>Write to us</h2>
+      <!-- Replace with your Formspree/Web3Forms endpoint -->
+      <form action="https://formsubmit.co/hello@anupriti.com" method="POST">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="form-field">
+            <label for="mobile">Mobile Number</label>
+            <input type="tel" id="mobile" name="mobile" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-field">
+          <label for="topic">I'm interested in</label>
+          <select id="topic" name="topic">
+            <option>Personal Numerology</option>
+            <option>Business Numerology</option>
+            <option>Name Correction</option>
+            <option>Marriage Compatibility</option>
+            <option>Career Guidance</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold btn-block">Send Message</button>
+      </form>
+    </div>
+    <div>
+      <div class="eyebrow">Other ways to reach us</div>
+      <h2>Direct contact</h2>
+      <div class="contact-detail"><i class="fa-solid fa-phone"></i><div><strong>Phone</strong><br><a href="tel:+919999999999">+91 99999 99999</a></div></div>
+      <div class="contact-detail"><i class="fa-brands fa-whatsapp"></i><div><strong>WhatsApp</strong><br><a href="https://wa.me/919999999999" target="_blank" rel="noopener">Chat with us</a></div></div>
+      <div class="contact-detail"><i class="fa-solid fa-envelope"></i><div><strong>Email</strong><br><a href="mailto:hello@anupriti.com">hello@anupriti.com</a></div></div>
+      <div class="contact-detail"><i class="fa-solid fa-location-dot"></i><div><strong>Studio</strong><br>Almora, Uttarakhand, India<br><span style="font-size:.85rem;">(replace with exact address)</span></div></div>
+      <div class="map-embed">
+        <iframe src="https://www.google.com/maps?q=Almora,Uttarakhand,India&output=embed" loading="lazy" title="Studio location map"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA band -->
+<section class="cta-band">
+  <div class="container">
+    <div class="eyebrow" style="justify-content:center; color:var(--gold-soft);">Ready when you are</div>
+    <h2>Your numbers are already written. Let's read them together.</h2>
+    <p>Book a reading online or in person — confirmation and reminders sent straight to your email and WhatsApp.</p>
+    <a href="#appointment" class="btn btn-gold">Book Your Consultation</a>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="color:#fff;">Anu Priti</div>
+        <p style="margin-top:14px; max-width:280px;">Numerology and astrology consultations grounded in the numbers behind your name and birth date.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#calculator">Free Calculator</a>
+        <a href="#testimonials">Reviews</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="#" onclick="return false;">Privacy Policy</a>
+        <a href="#" onclick="return false;">Terms &amp; Conditions</a>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <a href="tel:+919999999999">+91 99999 99999</a>
+        <a href="mailto:hello@anupriti.com">hello@anupriti.com</a>
+        <a href="https://wa.me/919999999999" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Anu Priti Numerology &amp; Astrology. All rights reserved.</span>
+      <span>Placeholder contact details — replace before launch.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919999999999?text=Hello%2C%20I%27d%20like%20to%20book%20a%20numerology%20consultation."
+   class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* Mobile nav toggle */
+  var toggle = document.querySelector('.nav-toggle');
+  var links = document.querySelector('.nav-links');
+  if (toggle && links) {
+    toggle.addEventListener('click', function () {
+      var isOpen = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      toggle.textContent = isOpen ? '[ close ]' : '[ menu ]';
+    });
+    links.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        links.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = '[ menu ]';
+      });
+    });
+  }
+
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-item').forEach(function (item) {
+    var q = item.querySelector('.faq-q');
+    if (!q) return;
+    q.addEventListener('click', function () {
+      var wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function (openItem) {
+        if (openItem !== item) openItem.classList.remove('open');
+      });
+      item.classList.toggle('open', !wasOpen);
+    });
+  });
+
+  /* Signature 3x3 grid animation */
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.grid9').forEach(function (grid) {
+    var cells = grid.querySelectorAll('.cell');
+    if (prefersReduced || cells.length === 0) return;
+    var i = 0;
+    setInterval(function () {
+      cells.forEach(function (c) { c.classList.remove('lit'); });
+      cells[i % cells.length].classList.add('lit');
+      i++;
+    }, 900);
+  });
+
+  /* Scroll-spy for nav active state */
+  var navAnchors = document.querySelectorAll('.nav-links a');
+  var sections = Array.prototype.slice.call(navAnchors).map(function (a) {
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var id = '#' + entry.target.id;
+          navAnchors.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('href') === id);
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(function (s) { observer.observe(s); });
+  }
+
+  /* Free numerology calculator */
+  var VOWELS = 'AEIOU';
+  var LETTER_VALUES = { A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,I:9,J:1,K:2,L:3,M:4,N:5,O:6,P:7,Q:8,R:9,S:1,T:2,U:3,V:4,W:5,X:6,Y:7,Z:8 };
+  var MASTER = [11, 22, 33];
+  function reduceNum(num) {
+    while (num > 9 && MASTER.indexOf(num) === -1) {
+      num = String(num).split('').reduce(function (sum, d) { return sum + parseInt(d, 10); }, 0);
+    }
+    return num;
+  }
+  function lifePathFromDOB(dob) {
+    var digits = dob.replace(/-/g, '').split('').map(Number);
+    var total = digits.reduce(function (a, b) { return a + b; }, 0);
+    return reduceNum(total);
+  }
+  function nameSum(name, filter) {
+    var letters = name.toUpperCase().replace(/[^A-Z]/g, '').split('');
+    var sum = 0;
+    letters.forEach(function (ch) {
+      var isVowel = VOWELS.indexOf(ch) !== -1;
+      if (filter === 'vowels' && !isVowel) return;
+      sum += LETTER_VALUES[ch] || 0;
+    });
+    return reduceNum(sum);
+  }
+  var LUCKY_COLORS = {1:'Red',2:'Orange',3:'Yellow',4:'Green',5:'Light Blue',6:'Blue',7:'Violet',8:'Brown',9:'Crimson',11:'Silver',22:'Gold',33:'Pearl White'};
+  var LUCKY_DAYS = {1:'Sunday',2:'Monday',3:'Thursday',4:'Sunday',5:'Wednesday',6:'Friday',7:'Monday',8:'Saturday',9:'Tuesday',11:'Monday',22:'Sunday',33:'Friday'};
+  var INTERPRETATIONS = {
+    1:'Independent, driven, and a natural starter of new things.',
+    2:'Cooperative and intuitive, with a gift for partnership.',
+    3:'Expressive and creative, drawn to communication and art.',
+    4:'Grounded and practical, a builder who values structure.',
+    5:'Adaptable and freedom-loving, energised by change.',
+    6:'Nurturing and responsible, a natural caretaker.',
+    7:'Reflective and analytical, drawn to deeper truths.',
+    8:'Ambitious and resourceful, oriented toward achievement.',
+    9:'Compassionate and idealistic, driven to give back.',
+    11:'A master number — intuitive, visionary, deeply sensitive.',
+    22:'A master number — the "master builder", turns big ideas into reality.',
+    33:'A master number — selfless, healing, deeply devoted to others.'
+  };
+  var calcForm = document.getElementById('calcForm');
+  if (calcForm) {
+    calcForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('calcName').value.trim();
+      var dob = document.getElementById('calcDob').value;
+      if (!name || !dob) return;
+      var lifePath = lifePathFromDOB(dob);
+      var destiny = nameSum(name, 'all');
+      var soul = nameSum(name, 'vowels');
+
+      document.getElementById('rLifePath').textContent = lifePath;
+      document.getElementById('rDestiny').textContent = destiny;
+      document.getElementById('rSoul').textContent = soul;
+      document.getElementById('rColor').textContent = LUCKY_COLORS[lifePath] || '';
+      document.getElementById('rDay').textContent = LUCKY_DAYS[lifePath] || '';
+      document.getElementById('rInterp').textContent = INTERPRETATIONS[lifePath] || '';
+
+      document.getElementById('calcResult').hidden = false;
+      document.getElementById('calcPlaceholder').style.display = 'none';
+      document.getElementById('calcResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+});
+</script>
+</body>
+</html>
